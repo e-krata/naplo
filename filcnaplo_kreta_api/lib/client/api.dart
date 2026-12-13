@@ -79,8 +79,8 @@ class KretaAPI {
       BaseKreta.kretaAdmin + KretaAdminEndpoints.recipientCategories;
   static const availableCategories =
       BaseKreta.kretaAdmin + KretaAdminEndpoints.availableCategories;
-  static const recipientTeachers =
-      BaseKreta.kretaAdmin + KretaAdminEndpoints.recipientTeachers;
+  static const recipientOsztalyfonok =
+      BaseKreta.kretaAdmin + KretaAdminEndpoints.recipientOsztalyfonok;
   static const recipientDirectorate =
       BaseKreta.kretaAdmin + KretaAdminEndpoints.recipientDirectorate;
   static const uploadAttachment =
@@ -94,10 +94,10 @@ class KretaAPI {
 }
 
 class BaseKreta {
-  static String kreta(String iss) => "https://$iss.e-kreta.hu";
-  static const kretaIdp = "https://idp.e-kreta.hu";
-  static const kretaAdmin = "https://eugyintezes.e-kreta.hu";
-  static const kretaFiles = "https://files.e-kreta.hu";
+  static const kreta = "https://edukreta.onrender.com";
+  static const kretaIdp = "https://edukreta.onrender.com";
+  static const kretaAdmin = "https://edukreta.onrender.com";
+  static const kretaFiles = "https://edukreta.onrender.com";
 }
 
 class KretaApiEndpoints {
@@ -117,7 +117,7 @@ class KretaApiEndpoints {
   static const exams = "/ellenorzo/V3/Sajat/BejelentettSzamonkeresek";
   static const homework = "/ellenorzo/V3/Sajat/HaziFeladatok";
   // static const homeworkDone = "/ellenorzo/V3/Sajat/HaziFeladatok/Megoldva"; // Removed from the API
-  static const capabilities = "/ellenorzo/V3/Sajat/Intezmenyek";
+  static const capabilities = "/kapcsolodas/edukreta/publikus/intezmenyek";
   static String downloadHomeworkAttachments(String uid, String type) =>
       "/ellenorzo/V3/Sajat/Csatolmany/$uid";
   static const subjects =
@@ -126,15 +126,16 @@ class KretaApiEndpoints {
 
 class KretaAdminEndpoints {
   //static const messages = "/api/v1/kommunikacio/postaladaelemek/sajat";
-  static const sendMessage = "/api/v1/kommunikacio/uzenetek";
-  static String messages(String endpoint) =>
-      "/api/v1/kommunikacio/postaladaelemek/$endpoint";
+  static const sendMessage = "/integration-kretamobile-api/v1/kommunikacio/uzenetek";
+  static String messages = "/integration-kretamobile-api/v1/kommunikacio/postaladaelemek/sajat";
   static String message(String id) =>
-      "/api/v1/kommunikacio/postaladaelemek/$id";
+      "/integration-kretamobile-api/v1/kommunikacio/postaladaelemek/$id";
   static const recipientCategories = "/api/v1/adatszotarak/cimzetttipusok";
   static const availableCategories = "/api/v1/kommunikacio/cimezhetotipusok";
-  static const recipientTeachers = "/api/v1/kreta/alkalmazottak/tanar";
-  static const recipientDirectorate = "/api/v1/kreta/alkalmazottak/igazgatosag";
+  static String recipientOsztalyfonok(String id) =>
+    "/kapcsolodas/eAdmin/$id/alkalmazottak/Osztalyfonok";
+  static String recipientDirectorate(String id) =>
+    "/kapcsolodas/eAdmin/$id/alkalmazottak/Igazgatosag";
   static const uploadAttachment = "/ideiglenesfajlok";
   static String downloadAttachment(String id) =>
       "/api/v1/dokumentumok/uzenetek/$id";
